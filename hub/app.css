@@ -267,3 +267,4 @@ details.term div{padding:0 14px 12px 30px;font-size:14px}
 .gpane[hidden]{display:none!important}
 .ghero .gill{width:44%;bottom:-14px}
 .ghero p{max-width:58%}
+.pl{margin-top:12px}.plh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px}.plh b{font-size:15px}.plh span{font-size:13px;color:var(--red);font-weight:800}
