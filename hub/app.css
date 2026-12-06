@@ -277,3 +277,20 @@ details.term div{padding:0 14px 12px 30px;font-size:14px}
 
 .sbtn.tt .si{background:#111}
 .top .sns{gap:8px}
+
+.fshelf{margin:16px 0}
+.fshead{display:flex;align-items:center;gap:8px;margin:0 0 8px}.fshead b{font-size:17px;color:var(--navy)}
+.fsbadge{background:var(--orange);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.fkm{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px}.fkm img{flex:none;width:88px;height:auto}
+.fkm .fb{background:#fff0f4;border:2px solid #e86e8c;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13.5px;line-height:1.55}
+.fkm .fb em{display:block;font-style:normal;font-size:11px;font-weight:800;color:#e86e8c}.fkm .fb b{color:var(--red)}
+.fsrow{margin:0 0 14px}.fsrt{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px}.fsrt b{font-size:15px;color:var(--navy)}.fsrt small{font-size:11.5px;color:var(--muted);flex:1}
+.fswipe{font-size:11px;color:var(--orange);font-weight:800;white-space:nowrap}
+.fsc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.fcard{flex:0 0 62%;max-width:230px;scroll-snap-align:start;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
+.fimg{position:relative;display:block;border-radius:12px;overflow:hidden;background:#f4efe6;aspect-ratio:1/1}.fimg img{width:100%;height:100%;object-fit:cover;display:block}
+.fsb{position:absolute;left:6px;top:6px;background:var(--orange);color:#fff;font-style:normal;font-weight:800;font-size:10.5px;padding:2px 8px;border-radius:999px}
+.fmun{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px}.fcard b{font-size:13.5px;line-height:1.35;color:var(--navy)}
+.fprice{font-size:12px}.fprice strong{font-size:16px;color:var(--red)}.frv{font-size:11px;color:var(--muted)}
+.fgo{margin-top:auto;padding-top:4px;font-size:12px;font-weight:800;color:var(--orange)}
+.fcard.more{justify-content:center;align-items:center;text-align:center;background:#fff6e8;border:2px dashed var(--orange)}.fcard.more small{font-size:11px;color:var(--muted)}
