@@ -18,7 +18,8 @@ var I={
 };
 function tabbar(active){
   var t=[['index.html','ホーム','home'],['tools.html','ツール','tool'],['jiten.html','辞典','book'],['yomu.html','読む','read']];
-  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+x[0]+'"'+(x[2]===active?' class="on"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></a>';}).join('')+'<button type="button" onclick="labMenu(1)" aria-label="メニューを開く">'+I.menu+'<span>メニュー</span></button></nav></div>';
+  var B=location.pathname.indexOf('/hub/')===0?'':'/hub/';
+  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+B+x[0]+'"'+(x[2]===active?' class="on"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></a>';}).join('')+'<button type="button" onclick="labMenu(1)" aria-label="メニューを開く">'+I.menu+'<span>メニュー</span></button></nav></div>';
   document.body.insertAdjacentHTML('beforeend',h);
   document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=I[e.getAttribute('data-ic')]||'';});
 }
@@ -36,7 +37,7 @@ var y=570;x.font='700 36px '+F;rows.slice(0,7).forEach(function(r){x.fillStyle='
 x.fillStyle='#F08C1E';x.fillRect(0,1230,1080,120);x.fillStyle='#fff';x.font='900 40px '+F;x.textAlign='center';x.fillText('たっちゃん｜給与明細と会社の制度',540,1285);x.font='700 28px '+F;x.fillText('tatchan-okanecho.github.io/hub/  ※目安です',540,1328);x.textAlign='left';
 c.toBlob(function(b){var f=new File([b],'lab-result.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:ttl}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lab-result.png';a.click();}try{if(window.goatcounter)goatcounter.count({path:'share-'+location.pathname,event:true})}catch(e){}},'image/png');}
 (function(){var o=document.getElementById('out');if(!o)return;var btn=document.createElement('button');btn.type='button';btn.className='cta navy';btn.style.cssText='width:100%;border:0;font-size:15px;margin:0 0 14px';btn.textContent='結果を画像で保存・シェア';btn.addEventListener('click',shareImg);o.parentNode.insertBefore(btn,o.nextSibling);})();
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/hub/sw.js',{scope:'/hub/'});}catch(e){}
 /* 計測（11/21）: 自分の端末は #toggle-goatcounter で除外。新しい端末・再訪・計算した を記録 */
 (function(){function ev(n){var t=0;(function w(){if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}else if(t++<40)setTimeout(w,250)})()}
 try{var d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),k='lab-uv',v=JSON.parse(localStorage.getItem(k)||'null');
