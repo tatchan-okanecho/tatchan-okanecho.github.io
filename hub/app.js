@@ -13,11 +13,12 @@ var I={
  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg>',
  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9C10 5 6 5 7 8c.5 1 5 1 5 1s4.5 0 5-1c1-3-3-3-5 1"/></svg>',
  coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 };
 function tabbar(active){
   var t=[['index.html','ホーム','home'],['tools.html','ツール','tool'],['jiten.html','辞典','book'],['yomu.html','読む','read']];
-  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+x[0]+'"'+(x[2]===active?' class="on"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></a>';}).join('')+'</nav></div>';
+  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+x[0]+'"'+(x[2]===active?' class="on"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></a>';}).join('')+'<button type="button" onclick="labMenu(1)" aria-label="メニューを開く">'+I.menu+'<span>メニュー</span></button></nav></div>';
   document.body.insertAdjacentHTML('beforeend',h);
   document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=I[e.getAttribute('data-ic')]||'';});
 }
@@ -44,3 +45,8 @@ localStorage.setItem(k,JSON.stringify(v));}catch(e){}
 var done=false;document.addEventListener('input',function(e){if(done||!e.target.closest('.field,.card'))return;done=true;ev('calc-'+(location.pathname.split('/').pop()||'index').replace('.html',''))},true);
 var r=(new URLSearchParams(location.search)).get('ref');if(r)try{if(!sessionStorage.getItem('lab-ref')){sessionStorage.setItem('lab-ref',r)}}catch(e){}
 window.labEv=ev;})();
+
+/* 12/15 スマホの引き出しメニュー（PCでは同じHTMLがページ下のサイトマップになる） */
+function labMenu(o){var b=document.body;if(o){b.classList.add('gmopen');try{if(window.labEv)labEv('menu-open')}catch(e){}}else b.classList.remove('gmopen');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')labMenu(0)});
+(function(){var n=document.querySelector('.gnav .on');if(n&&n.parentNode.scrollTo){var p=n.parentNode;p.scrollLeft=Math.max(0,n.offsetLeft-p.clientWidth/2+n.offsetWidth/2)}})();
