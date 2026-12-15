@@ -51,3 +51,9 @@ window.labEv=ev;})();
 function labMenu(o){var b=document.body;if(o){b.classList.add('gmopen');try{if(window.labEv)labEv('menu-open')}catch(e){}}else b.classList.remove('gmopen');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')labMenu(0)});
 (function(){var n=document.querySelector('.gnav .on');if(n&&n.parentNode.scrollTo){var p=n.parentNode;p.scrollLeft=Math.max(0,n.offsetLeft-p.clientWidth/2+n.offsetWidth/2)}})();
+/* 12/15 1列スライド（.hsl）: PCでは左右の矢印ボタンで送る。スマホは指でスワイプ */
+function labSl(l){var w=l.parentNode.querySelector('.slw[data-for="'+l.id+'"]');if(!w)return;var a=w.querySelectorAll('button');a[0].disabled=l.scrollLeft<4;a[1].disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4;}
+document.querySelectorAll('.hsl').forEach(function(l,i){if(!l.id)l.id='hsl'+i;var w=document.createElement('div');w.className='slw';w.setAttribute('data-for',l.id);
+w.innerHTML='<button type="button" aria-label="前へ">‹</button><button type="button" aria-label="次へ">›</button>';l.parentNode.insertBefore(w,l);
+var b=w.querySelectorAll('button');b[0].onclick=function(){l.scrollBy({left:-l.clientWidth*0.9,behavior:'smooth'})};b[1].onclick=function(){l.scrollBy({left:l.clientWidth*0.9,behavior:'smooth'})};
+l.addEventListener('scroll',function(){labSl(l)},{passive:true});labSl(l);});
