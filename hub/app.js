@@ -17,12 +17,44 @@ var I={
  insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 };
 function tabbar(active){
-  var t=[['index.html','ホーム','home'],['tools.html','ツール','tool'],['jiten.html','辞典','book'],['yomu.html','読む','read']];
+  // 12/20 下のタブ: ホーム・計算・教室・今月・マイ
+  var map={home:'home',tool:'tool',book:'learn',read:'learn',learn:'learn',cal:'cal',me:'me'};active=map[active]||active;
+  var t=[['index.html','ホーム','home','home'],['tools.html','計算','tool','tool'],['kyoshitsu.html','教室','book','learn'],['kongetsu.html','今月','cal','cal'],['mypage.html','マイ','user','me']];
   var B=location.pathname.indexOf('/hub/')===0?'':'/hub/';
-  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+B+x[0]+'"'+(x[2]===active?' class="on"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span></a>';}).join('')+'<button type="button" onclick="labMenu(1)" aria-label="メニューを開く">'+I.menu+'<span>メニュー</span></button></nav></div>';
+  var h='<div class="tabbar"><nav>'+t.map(function(x){return '<a href="'+B+x[0]+'"'+(x[3]===active?' class="on" aria-current="page"':'')+'>'+I[x[2]]+'<span>'+x[1]+'</span>'+(x[3]==='me'?'<i class="tbm" id="tbm"></i>':'')+'</a>';}).join('')+'</nav></div>';
   document.body.insertAdjacentHTML('beforeend',h);
   document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=I[e.getAttribute('data-ic')]||'';});
+  try{M.visit();M.paint();}catch(e){}
 }
+I.user='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+I.lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+/* ---- 12/20 お金帳マイル（この端末だけに保存。登録なし・お金や商品には交換しない） ---- */
+var M=(function(){
+  var K='lab-mile',RANK=[[0,'ビギナー','#9aa5b1'],[50,'ブロンズ','#b8733a'],[200,'シルバー','#8e9bb0'],[600,'ゴールド','#d9a400'],[1500,'プラチナ','#22346e']];
+  function today(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function load(){var v=null;try{v=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}return v||{m:0,last:'',s:0,best:0,keys:{},log:[]};}
+  function save(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+  function rank(m){var r=RANK[0],nx=null;for(var i=0;i<RANK.length;i++){if(m>=RANK[i][0]){r=RANK[i];nx=RANK[i+1]||null}}return {name:r[1],col:r[2],min:r[0],next:nx?nx[0]:null,nextName:nx?nx[1]:null};}
+  function toast(txt,face){var d=document.createElement('div');d.className='mtoast';d.innerHTML='<img src="'+(location.pathname.indexOf('/hub/')===0?'':'/hub/')+'img/'+(face||'fuku_f3.webp')+'" alt=""><span></span>';d.querySelector('span').textContent=txt;document.body.appendChild(d);setTimeout(function(){d.classList.add('on')},30);setTimeout(function(){d.classList.remove('on');setTimeout(function(){d.remove()},400)},2600);}
+  function add(n,why,key){var v=load();if(key){if(v.keys[key])return 0;v.keys[key]=1;}var before=rank(v.m).name;v.m+=n;v.log.unshift([today(),why,n]);v.log=v.log.slice(0,30);save(v);var after=rank(v.m).name;
+    toast(after!==before?'ランクアップ！「'+after+'」になりました':'＋'+n+'マイル　'+why,after!==before?'fuku_f3.webp':'fuku_f0.webp');paint();return n;}
+  function visit(){var v=load(),t=today();if(v.last===t)return;var y=new Date();y.setDate(y.getDate()-1);v.s=(v.last===today(y))?v.s+1:1;v.best=Math.max(v.best||0,v.s);v.last=t;save(v);
+    add(5,'今日の来訪ボーナス','v:'+t);if(v.s>1&&v.s%7===0)add(30,v.s+'日つづけて来たボーナス','s:'+t);}
+  function paint(){var v=load(),r=rank(v.m);var b=document.getElementById('tbm');if(b)b.textContent=v.m>999?'999+':v.m;
+    var g=document.getElementById('gmmile');if(g)g.textContent=r.name+'・'+v.m+'マイル';
+    document.querySelectorAll('[data-mile]').forEach(function(e){var k=e.getAttribute('data-mile');e.textContent=k==='m'?v.m.toLocaleString():k==='rank'?r.name:k==='s'?v.s:k==='best'?(v.best||0):k==='next'?(r.next?(r.next-v.m).toLocaleString():'0'):k==='nextName'?(r.nextName||'最高ランク'):'';});
+    document.querySelectorAll('[data-mbar]').forEach(function(e){var p=r.next?Math.min(100,Math.round((v.m-r.min)/(r.next-r.min)*100)):100;e.style.width=p+'%';});}
+  return {load:load,save:save,add:add,visit:visit,paint:paint,rank:rank,today:today,RANK:RANK};
+})();
+/* 計算したら＋10マイル（1ページ1日1回）・最近使った・お気に入り */
+(function(){var fn=(location.pathname.split('/').pop()||'index.html');var skip=/^(index|mypage|kongetsu|kyoshitsu|tools|fp3-|tana-|jiten|yomu|about)/;
+  function ttl(){var h=document.querySelector('.top h1');return h?h.textContent:document.title.split('｜')[0];}
+  function rec(){try{var r=JSON.parse(localStorage.getItem('lab-recent')||'[]').filter(function(x){return x[0]!==fn});r.unshift([fn,ttl()]);localStorage.setItem('lab-recent',JSON.stringify(r.slice(0,8)))}catch(e){}}
+  if(!skip.test(fn)){var used=false;document.addEventListener('input',function(e){if(used||!e.target.closest('.field,.card,.h2in'))return;used=true;rec();try{M.add(10,'計算ツールを使った','t:'+fn+':'+M.today())}catch(x){}},true);
+    document.addEventListener('DOMContentLoaded',function(){var top=document.querySelector('.top');if(!top)return;var f=[];try{f=JSON.parse(localStorage.getItem('lab-fav')||'[]')}catch(e){}
+      var on=f.some(function(x){return x[0]===fn});var b=document.createElement('button');b.type='button';b.className='favb'+(on?' on':'');b.setAttribute('aria-label','お気に入り');b.innerHTML=I.star;
+      b.addEventListener('click',function(){var f=[];try{f=JSON.parse(localStorage.getItem('lab-fav')||'[]')}catch(e){}var i=f.findIndex(function(x){return x[0]===fn});if(i>=0){f.splice(i,1);b.classList.remove('on')}else{f.unshift([fn,ttl()]);b.classList.add('on');try{M.add(5,'お気に入りに追加','f:'+fn)}catch(x){}}try{localStorage.setItem('lab-fav',JSON.stringify(f.slice(0,12)))}catch(e){}});top.appendChild(b);});}
+})();
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 // share result as image (1080x1350). Runs only on pages that have #out
