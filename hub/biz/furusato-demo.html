@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ふるさと納税の上限シミュレーター（事務所サイト用・見本）</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--brand:#22346e}
+body{background:#fff;margin:0}
+.bz{max-width:560px;margin:0 auto;padding:16px}
+.bzh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--brand);color:#fff}
+.bzh b{font-size:17px;line-height:1.4}
+.bzh small{display:block;opacity:.85;font-size:12px}
+.bzcta{display:block;margin:14px 0 4px;padding:14px;border-radius:999px;background:var(--brand);color:#fff;text-align:center;font-weight:800;text-decoration:none}
+.bzn{font-size:12px;color:#666;line-height:1.6;margin-top:10px}
+.res{background:var(--brand)!important}
+.bzby{font-size:11px;color:#999;text-align:right;margin-top:6px}
+</style></head><body><div class="bz">
+<div class="bzh"><span><small id="bzoffice">〇〇FP事務所</small><b>ふるさと納税の上限を10秒で計算</b></span></div>
+<div class="card"><div class="field"><label for="a">年収（額面）</label><div class="in"><input id="a" type="number" inputmode="decimal" value="500"><span class="u">万円</span></div><small>源泉徴収票の「支払金額」。給与だけの人向け</small></div>
+<div class="field"><label for="s">社会保険料（1年分）</label><div class="in"><input id="s" type="number" inputmode="decimal" value="75"><span class="u">万円</span></div><small>分からなければ年収の15%（自動で入ります）</small></div>
+<div class="field"><label>配偶者控除</label><div class="seg" id="sp"><button data-v="0" class="on">なし</button><button data-v="1">あり</button></div><small>配偶者の年収が136万円以下（給与だけの場合）</small></div>
+<div class="field"><label for="k1">扶養している16〜18歳・23歳以上の家族</label><div class="in"><input id="k1" type="number" inputmode="numeric" value="0"><span class="u">人</span></div><small>16歳未満の子は入れません</small></div>
+<div class="field"><label for="k2">扶養している19〜22歳の家族</label><div class="in"><input id="k2" type="number" inputmode="numeric" value="0"><span class="u">人</span></div></div></div>
+<div class="res" id="out" aria-live="polite"></div>
+
+<input type="hidden" id="dn" value="0"><div id="plan" hidden></div><div id="tbl" hidden></div>
+<a class="bzcta" id="bzcta" href="#">無料相談のご予約はこちら ›</a>
+<p class="bzn">※給与収入のみ・2026年の税制での目安です。正確な上限は、源泉徴収票や住民税の決定通知書でご確認ください。個別の税務相談は税理士にご相談ください。</p>
+<p class="bzby">計算ツール制作：たっちゃんのお金帳</p>
+</div>
+<script>
+function yen(n){return Math.round(n).toLocaleString("ja-JP")+"円";}
+/* 見本の差し替え: ?office=事務所名&color=%23xxxxxx&cta=予約ページURL */
+(function(){var q=new URLSearchParams(location.search);var o=q.get('office'),c=q.get('color'),u=q.get('cta');
+if(o)document.getElementById('bzoffice').textContent=o;if(c&&/^#[0-9a-fA-F]{6}$/.test(c))document.documentElement.style.setProperty('--brand',c);
+if(u&&/^https:\/\//.test(u))document.getElementById('bzcta').href=u;})();
+</script>
+<script>
+var sp=0,auto=true;
+function kyuyo(a){if(a<=190e4)return Math.max(0,a-74e4);if(a<=360e4)return a-Math.max(65e4,a*.3+8e4);if(a<=660e4)return a-(a*.2+44e4);if(a<=850e4)return a-(a*.1+110e4);return a-195e4;}
+function rate(t){var b=[[195e4,.05],[330e4,.1],[695e4,.2],[900e4,.23],[1800e4,.33],[4000e4,.4],[1/0,.45]];for(var i=0;i<b.length;i++)if(t<=b[i][0])return b[i][1];}
+function lim(a,s,sp,k1,k2){var g=kyuyo(a),bs=g<=489e4?104e4:(g<=655e4?67e4:(g<=2350e4?62e4:0));
+var fi=sp*38e4+k1*38e4+k2*63e4,fr=sp*33e4+k1*33e4+k2*45e4;
+var t=Math.max(0,g-s-bs-fi),r=Math.max(0,g-s-43e4-fr),sh=Math.max(0,r*.1-2500),rr=rate(t);
+return {v:Math.floor((sh*.2/(.9-rr*1.021)+2000)/1000)*1000,r:rr,sh:sh};}
+function c(){var a=Math.max(0,+(document.getElementById('a').value||0))*1e4;if(auto)document.getElementById('s').value=Math.round(a*.15/1e4);
+var s=Math.max(0,+(document.getElementById('s').value||0))*1e4,k1=Math.max(0,Math.floor(+document.getElementById('k1').value||0)),k2=Math.max(0,Math.floor(+document.getElementById('k2').value||0));
+var x=lim(a,s,sp,k1,k2);setTimeout(function(){plan(x.v)},0);
+document.getElementById('out').innerHTML='<div class="k">上限の目安（2026年分）</div><div class="v">'+yen(x.v)+'</div><div class="k">安心な寄附額（9割）：'+yen(Math.floor(x.v*.9/1000)*1000)+'</div><table><tr><td>住民税の所得割（目安）</td><td>'+yen(x.sh)+'</td></tr><tr><td>所得税の税率</td><td>'+Math.round(x.r*100)+'%</td></tr><tr><td>自己負担</td><td>2,000円</td></tr></table>';}
+var IT=[{"c": "米", "n": "能登米こしひかり", "m": "石川県宝達志水町", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff173860-hodatsushimizu%2F38600101%2F&link_type=text", "a": 1500, "r": 6161, "s": 4.82, "t": "量と回数を選べる・年内発送"}, {"c": "米", "n": "ふるさと無洗米", "m": "熊本県御船町", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff434418-mifune%2F10000461%2F&link_type=text", "a": 6500, "r": 3604, "s": 4.57, "t": "研がずに炊ける"}, {"c": "米", "n": "さがびより", "m": "佐賀県上峰町", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff413453-kamimine%2Fb-670-as%2F&link_type=text", "a": 6000, "r": 1792, "s": 4.64, "t": "年内配送"}, {"c": "肉", "n": "国産若鶏バラエティセット", "m": "宮崎県都城市", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff452025-miyakonojo%2Fmj-3314%2F&link_type=text", "a": 7000, "r": 6113, "s": 4.82, "t": "部位と量を選べる・年内発送"}, {"c": "肉", "n": "近江牛入り 合挽きハンバーグ", "m": "滋賀県竜王町", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff253847-ryuo%2Frm001%2F&link_type=text", "a": 8000, "r": 14061, "s": 4.73, "t": "焼くだけ・量を選べる"}, {"c": "肉", "n": "佐賀牛 切り落とし", "m": "佐賀県嬉野市", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff412091-ureshino%2Fnab027%2F&link_type=text", "a": 15000, "r": 2548, "s": 4.88, "t": "発送月を選べる"}, {"c": "魚", "n": "訳あり ホタテ", "m": "北海道別海町", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff016918-betsukai%2Fbe018-0054%2F&link_type=text", "a": 8500, "r": 32008, "s": 4.84, "t": "12/25入金分まで年内配送"}, {"c": "魚", "n": "訳あり 厚切り塩銀鮭", "m": "千葉県銚子市", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff122025-choshi%2Fct-002%2F&link_type=text", "a": 9000, "r": 7051, "s": 4.72, "t": "切り身・量を選べる"}, {"c": "日用品", "n": "トイレットペーパー（ダブル）", "m": "静岡県沼津市", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff222038-numazu%2Ftsurumi03-p%2F&link_type=text", "a": 7500, "r": 6509, "s": 4.76, "t": "配送月を選べる"}, {"c": "日用品", "n": "ボックスティッシュ（30箱〜）", "m": "栃木県小山市", "u": "https://hb.afl.rakuten.co.jp/hgc/27c16027.55a97fbd.27c16028.c7b48edf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ff092088-oyama%2F1256759%2F&link_type=text", "a": 10900, "r": 2250, "s": 4.59, "t": "まとめて届く"}];function plan(v){var done=Math.max(0,+(document.getElementById('dn').value||0))*1e4;var b=Math.max(0,Math.floor(v*.9/1000)*1000-done);var d=Math.max(0,Math.ceil((new Date(new Date().getFullYear(),11,31,23,59)-new Date())/864e5));var sl=[['米',.3],['肉',.3],['魚',.2],['日用品',.2]],h='<div class="k">使える枠（上限の9割'+(done?'−寄附済み':'')+'）</div><div class="v">'+yen(b)+'</div><div class="k">12月31日まであと'+d+'日（決済まで）</div>';if(b<5000){document.getElementById('plan').innerHTML=h+'<p class="small">枠がほとんど残っていません。上限を超えた分は自己負担になります。</p>';return;}var used=0;sl.forEach(function(x){var amt=Math.floor(b*x[1]/1000)*1000;var c=IT.filter(function(i){return i.c===x[0]&&i.a<=amt}).sort(function(p,q){return q.r-p.r}).slice(0,2);if(!c.length)return;h+='<div class="pl"><div class="plh"><b>'+x[0]+'</b><span>'+yen(amt)+'分まで</span></div>';c.forEach(function(i,k){h+='<a class="row" href="'+i.u+'" target="_blank" rel="sponsored noopener" onclick="try{goatcounter.count({path:\'aff-plan-'+x[0]+'-'+k+'\',title:\'aff-plan\',event:true})}catch(e){}"><span class="tx"><b>'+i.n+' <small style="display:inline;font-weight:700">PR</small></b><small>'+i.m+'・レビュー'+i.r.toLocaleString()+'件・★'+i.s+'・寄附額'+yen(i.a)+'〜・'+i.t+'</small></span><span class="chev">›</span></a>';});h+='</div>';used+=amt;});document.getElementById('plan').innerHTML=h+'<p class="small">合計の目安 '+yen(used)+'（枠の中に収まるように量を選んでください）</p>';}document.getElementById('dn').addEventListener('input',c);function tb(){var h='<table style="width:100%">';[300,400,500,600,700,800,1000].forEach(function(m){var a=m*1e4;h+='<tr><td>年収'+m+'万円</td><td style="text-align:right;font-weight:800">'+yen(lim(a,a*.15,0,0,0).v)+'</td></tr>';});document.getElementById('tbl').innerHTML=h+'</table>';}
+document.getElementById('s').addEventListener('input',function(){auto=false;c();});
+['a','k1','k2'].forEach(function(i){document.getElementById(i).addEventListener('input',c)});
+document.querySelectorAll('#sp button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#sp button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sp=+b.dataset.v;c();})});
+c();tb();</script></body></html>
