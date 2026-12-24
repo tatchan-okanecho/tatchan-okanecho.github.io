@@ -89,3 +89,18 @@ document.querySelectorAll('.hsl').forEach(function(l,i){if(!l.id)l.id='hsl'+i;va
 w.innerHTML='<button type="button" aria-label="前へ">‹</button><button type="button" aria-label="次へ">›</button>';l.parentNode.insertBefore(w,l);
 var b=w.querySelectorAll('button');b[0].onclick=function(){l.scrollBy({left:-l.clientWidth*0.9,behavior:'smooth'})};b[1].onclick=function(){l.scrollBy({left:l.clientWidth*0.9,behavior:'smooth'})};
 l.addEventListener('scroll',function(){labSl(l)},{passive:true});labSl(l);});
+
+/* 12/24 アプリ化（ホーム画面に追加）: 追加の案内カード＋ホームから開いたら1回だけ+20マイル */
+(function(){var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+if(sa){setTimeout(function(){try{M.add(20,'ホーム画面から開いたボーナス','pwa');}catch(e){}ev('pwa-open')},1200);return;}
+var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('pwab');if(b)b.hidden=false});
+window.addEventListener('appinstalled',function(){ev('pwa-installed')});
+function card(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);var d=document.createElement('div');d.className='card pwa';var N=function(t){return '<span class="nw">'+t+'</span>'};
+d.innerHTML='<img src="img/t_point.png" alt="" width="52" height="52"><span><small>アプリのように使う</small><b>'+N('ホーム画面に追加すると、')+'<br>'+N('次から1タップで開けます')+'</b>'+
+(ios?'<em>'+N('Safariの共有ボタン（□↑）')+'→'+N('「ホーム画面に追加」')+'</em>':'<em>'+N('ブラウザのメニュー（︙）')+'→'+N('「ホーム画面に追加」')+'</em>')+
+'<em>'+N('追加したアイコンから開くと')+N('＋20マイル')+'</em>'+(ios?'':'<button type="button" id="pwab" hidden>ホーム画面に追加する ›</button>')+'</span>';return d}
+function put(){var p=location.pathname,t=null;if(/mypage\.html$/.test(p))t=document.getElementById('mine');else if(/\/hub\/(index\.html)?$/.test(p))t=document.querySelector('.hmile');if(!t||document.querySelector('.card.pwa'))return;
+var c=card();if(t.id==='mine')t.parentNode.insertBefore(c,t);else t.parentNode.insertBefore(c,t.nextSibling);
+var b=document.getElementById('pwab');if(b&&dp)b.hidden=false;if(b)b.onclick=function(){ev('pwa-click');if(dp){dp.prompt();dp.userChoice.then(function(){dp=null})}};}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();})();
