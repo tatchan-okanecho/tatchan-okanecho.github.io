@@ -144,3 +144,5 @@ https://tatchan-okanecho.github.io/hub/kongetsu.html
 https://tatchan-okanecho.github.io/hub/receipt.html
 https://tatchan-okanecho.github.io/hub/shitsugyo.html
 https://tatchan-okanecho.github.io/hub/ikukyu.html
+https://tatchan-okanecho.github.io/hub/shindan.html
+https://tatchan-okanecho.github.io/hub/biz/index.html
