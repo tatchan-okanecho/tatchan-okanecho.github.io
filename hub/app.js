@@ -104,3 +104,12 @@ function put(){var p=location.pathname,t=null;if(/mypage\.html$/.test(p))t=docum
 var c=card();if(t.id==='mine')t.parentNode.insertBefore(c,t);else t.parentNode.insertBefore(c,t.nextSibling);
 var b=document.getElementById('pwab');if(b&&dp)b.hidden=false;if(b)b.onclick=function(){ev('pwa-click');if(dp){dp.prompt();dp.userChoice.then(function(){dp=null})}};}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();})();
+
+/* 12/25 表を見やすく: 2列目（最初の数字の列）に横棒、横に長い表はスクロール枠に入れる */
+(function(){function num(s){var m=String(s).replace(/,/g,'').match(/-?\d+(\.\d+)?/);if(!m)return NaN;var v=parseFloat(m[0]);if(/万/.test(s))v*=1e4;return v}
+function run(){document.querySelectorAll('.card table:not(.plain)').forEach(function(t){if(t.dataset.fx)return;t.dataset.fx=1;
+ if(t.offsetWidth>t.parentElement.clientWidth+4&&!t.parentElement.classList.contains('tblwrap')){var w=document.createElement('div');w.className='tblwrap';t.parentNode.insertBefore(w,t);w.appendChild(t)}
+ var rows=[].slice.call(t.rows).filter(function(r){return r.cells.length>1&&r.cells[0].tagName==='TD'&&!/合計|手取り|^計$|総額/.test(r.cells[0].textContent.trim())});if(rows.length<3)return;
+ var vals=rows.map(function(r){return num(r.cells[1].textContent)});if(vals.some(isNaN))return;var mx=Math.max.apply(null,vals);if(!(mx>0))return;
+ rows.forEach(function(r,i){var c=r.cells[1];c.classList.add('barc');var b=document.createElement('i');b.className='bar';b.style.width=Math.max(6,Math.round(vals[i]/mx*100))+'%';c.appendChild(b)});});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();

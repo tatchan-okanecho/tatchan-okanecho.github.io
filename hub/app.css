@@ -771,3 +771,70 @@ button.cta:disabled{background:#c9c3b6;box-shadow:0 4px 0 #aaa497;cursor:default
 .card.pwa button{margin-top:6px;align-self:flex-start;border:0;border-radius:999px;background:#ffd84a;color:#22346e;font-weight:700;padding:8px 14px;font-size:14px}
 .card.pwa .nw{white-space:nowrap}
 .card.pwa button[hidden]{display:none}
+
+/* 12/25 表のデザイン（.card内の表を見やすく：見出し帯・しま模様・数字は右寄せ・横棒） */
+.card table:not(.plain){width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:6px 0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ece3d2}
+.card table:not(.plain) th{background:var(--navy,#22346e);color:#fff;font-weight:800;font-size:12.5px;padding:9px 10px;letter-spacing:.3px}
+.card table:not(.plain) td{padding:10px;border-top:1px solid #f1eadc;vertical-align:middle;line-height:1.45}
+.card table:not(.plain) tr:nth-child(even) td{background:#fbf8f1}
+.card table:not(.plain) td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}
+.card table:not(.plain) td b{color:#e2403c;font-size:15px}
+.card table:not(.plain) tr.me td{background:#fff6cc!important;box-shadow:inset 4px 0 0 #ffd84a}
+.card table:not(.plain) td.barc{position:relative}
+.card table:not(.plain) td.barc i.bar{display:block;height:5px;margin:5px 0 0 auto;border-radius:3px;background:linear-gradient(90deg,#ffd84a,#ff8a1f);pointer-events:none}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+
+/* 12/25 ホームの「今月のお金のニュース」ボタン */
+.newsbtn{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#22346e,#2f4a94);color:#fff;text-decoration:none;box-shadow:0 4px 0 #17244d}
+.newsbtn img{flex:0 0 62px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.newsbtn .nbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.newsbtn small{color:#ffd84a;font-weight:800;font-size:12px}
+.newsbtn b{font-size:18px;line-height:1.35}
+.newsbtn .nbt>span{font-size:12px;color:#cdd8ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.newsbtn em{font-style:normal;background:#e2403c;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:4px 10px}
+.newsbtn .chev{color:#fff;font-size:22px}
+/* 今月のお金のニュース（ページ） */
+.nwhero{display:flex;gap:14px;align-items:center;margin:8px 0 14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#fff6cc,#ffe7c2)}
+.nwhero img{flex:0 0 96px}
+.nwhero small{color:#e2403c;font-weight:800}
+.nwhero b{display:block;font-size:clamp(17px,5.3vw,22px);color:#22346e;line-height:1.35;white-space:nowrap}
+.nwhero p{margin:4px 0;font-size:13.5px;line-height:1.6;color:#555}
+.nwhero em{font-style:normal;display:inline-block;margin-top:4px;background:#22346e;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.todo2.news{padding:14px}
+.todo2.news .nwtop{display:flex;gap:12px;align-items:flex-start}
+.todo2.news .nwil{flex:0 0 72px;width:72px;height:72px;object-fit:contain;background:#f6f1e6;border-radius:16px;padding:4px}
+.todo2.news .t2h{flex:1;min-width:0}
+.todo2.news.mine{box-shadow:0 0 0 2px #ffd84a,0 2px 0 #e6dcc8}
+.nwme{display:inline-block;font-style:normal;background:#ffd84a;color:#22346e;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin:2px 0 4px}
+
+/* 12/25 お金のクセ16タイプ診断 */
+.shcard{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#fff;border:2px dashed #ffd84a;text-decoration:none;color:#22346e}
+.shcard.on{border-style:solid}
+.shcard img{flex:0 0 52px}
+.shcard span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.shcard small{color:#e2403c;font-weight:800;font-size:12px}
+.shcard b{font-size:16px;line-height:1.4}
+.shcard em{font-style:normal;font-size:12.5px;color:#2f6fd0;font-weight:700}
+.shin0{text-align:center;padding:24px 16px;background:linear-gradient(160deg,#fff6cc,#ffe2cf);border-radius:24px;margin:8px 0 14px}
+.shin0 b{display:block;font-size:28px;line-height:1.35;color:#22346e;margin:8px 0}
+.shin0 p{font-size:14px;line-height:1.7;color:#444;margin:0 0 14px}
+.shin0 small{display:block;color:#777;margin-top:8px}
+.nw{white-space:nowrap}
+.sqbar{height:8px;background:#efe6d4;border-radius:999px;overflow:hidden;margin:10px 0}
+.sqbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff8a1f);transition:width .25s}
+.sqn{font-weight:800;color:#e2403c;margin:4px 0}
+.sqc b{display:block;font-size:19px;line-height:1.55;color:#22346e;min-height:3.1em;margin-bottom:12px}
+.sqbtn{display:grid;gap:8px}
+.sqbtn button{border:2px solid #e6dcc8;background:#fff;border-radius:14px;padding:13px;font:inherit;font-weight:800;color:#22346e;font-size:15px}
+.sqbtn button:active{background:#fff6cc;border-color:#ffd84a}
+.sqback{display:block;margin:10px auto;border:0;background:none;color:#777;font:inherit;font-weight:700;padding:8px}
+.shead{text-align:center;padding:20px 16px;border-radius:24px;background:#fff;box-shadow:0 0 0 3px var(--tc) inset;margin:8px 0 12px}
+.shead small{display:block;color:#777;font-weight:700}
+.shead b{display:block;font-size:26px;line-height:1.35;color:var(--tc);margin:4px 0}
+.shead em{font-style:normal;display:inline-block;background:var(--tc);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.sax{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;font-weight:700;color:#999}
+.sax span{flex:0 0 3.6em;text-align:center}.sax span.on{color:#22346e}
+.sax i{flex:1;position:relative;height:8px;background:#efe6d4;border-radius:999px}
+.sax i b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.sgood h3,.sbad h3{margin:0 0 6px;font-size:15px}.sgood h3{color:#2fb36b}.sbad h3{color:#e2403c}
+.sgood ul,.sbad ul{margin:0;padding-left:18px;font-size:14px;line-height:1.75}
