@@ -145,3 +145,5 @@ https://tatchan-okanecho.github.io/hub/ikukyu.html
 https://tatchan-okanecho.github.io/hub/shindan.html
 https://tatchan-okanecho.github.io/hub/biz/index.html
 https://tatchan-okanecho.github.io/hub/kabu.html
+https://tatchan-okanecho.github.io/hub/gensen.html
+https://tatchan-okanecho.github.io/hub/fukugyo.html
