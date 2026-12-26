@@ -128,9 +128,7 @@ https://tatchan-okanecho.github.io/hub/furunote.html
 https://tatchan-okanecho.github.io/hub/kabe.html
 https://tatchan-okanecho.github.io/hub/nisa.html
 https://tatchan-okanecho.github.io/hub/tana-kyuryo.html
-https://tatchan-okanecho.github.io/hub/tana-zeikin.html
 https://tatchan-okanecho.github.io/hub/tana-fuyasu.html
-https://tatchan-okanecho.github.io/hub/tana-kazoku.html
 https://tatchan-okanecho.github.io/hub/tana-hataraku.html
 https://tatchan-okanecho.github.io/hub/tana-manabu.html
 https://tatchan-okanecho.github.io/hub/kyoshitsu.html
@@ -146,3 +144,4 @@ https://tatchan-okanecho.github.io/hub/shitsugyo.html
 https://tatchan-okanecho.github.io/hub/ikukyu.html
 https://tatchan-okanecho.github.io/hub/shindan.html
 https://tatchan-okanecho.github.io/hub/biz/index.html
+https://tatchan-okanecho.github.io/hub/kabu.html
