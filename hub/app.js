@@ -113,3 +113,12 @@ function run(){document.querySelectorAll('.card table:not(.plain)').forEach(func
  var vals=rows.map(function(r){return num(r.cells[1].textContent)});if(vals.some(isNaN))return;var mx=Math.max.apply(null,vals);if(!(mx>0))return;
  rows.forEach(function(r,i){var c=r.cells[1];c.classList.add('barc');var b=document.createElement('i');b.className='bar';b.style.width=Math.max(6,Math.round(vals[i]/mx*100))+'%';c.appendChild(b)});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();
+/* 12/26 上のメニュー：スマホはタップでサブメニュー、PCはカーソル（CSS） */
+(function(){var pc=function(){return window.matchMedia('(min-width:960px)').matches};
+var bg=document.createElement('div');bg.className='gsubbg';document.body.appendChild(bg);
+function close(){document.querySelectorAll('.gni.open').forEach(function(g){g.classList.remove('open');g.firstElementChild.setAttribute('aria-expanded','false')});document.body.classList.remove('gsopen')}
+bg.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.querySelectorAll('.gni>a[data-sub]').forEach(function(a){a.addEventListener('click',function(e){if(pc())return;e.preventDefault();var g=a.parentNode,o=g.classList.contains('open');close();if(o)return;
+var r=a.closest('.gnav').getBoundingClientRect();g.querySelector('.gsub').style.top=Math.max(0,r.bottom)+'px';g.classList.add('open');a.setAttribute('aria-expanded','true');document.body.classList.add('gsopen');try{if(window.labEv)labEv('gsub-'+a.dataset.sub)}catch(x){}})});
+window.addEventListener('scroll',function(){if(!pc())close()},{passive:true});
+document.querySelectorAll('.gnav>div').forEach(function(d){d.addEventListener('scroll',close,{passive:true})});})();
