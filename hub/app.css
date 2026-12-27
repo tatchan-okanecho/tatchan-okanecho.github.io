@@ -898,3 +898,38 @@ body.gsopen .gsubbg{display:block}
 .prtop{font-size:12.5px;color:var(--muted);margin:4px 2px 8px;line-height:1.6}.prtop .prl{margin-right:6px}
 @media (min-width:960px){.rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .rcard b.nmseg{display:block;-webkit-line-clamp:unset;overflow:visible}.rcard b.nmseg span{display:inline-block;margin-right:.25em}
+
+/* ===== 12/27 見ただけで分かる：メニューは「アイコン付きの箱」、note は黒い印（スマホ・PC共通） ===== */
+.gsg>b{border-left:3px solid var(--sc,#22346e);padding-left:7px;color:var(--ink)}
+.gsl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gnav .gsg a.gsi{display:flex;align-items:center;gap:8px;padding:8px 9px;margin:0;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;white-space:normal;word-break:auto-phrase;text-decoration:none}
+.gnav .gsg a.gsi:hover,.gnav .gsg a.gsi:focus-visible{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 8%,#fff);text-decoration:none;color:var(--ink)}
+.gsic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--sc,#22346e);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.gsic svg{width:17px;height:17px}
+.gst{min-width:0}
+.gsw{grid-template-columns:1fr;gap:12px}
+.gmi{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:8px;background:var(--sc,#22346e);color:#fff;margin-right:10px}
+.gmi svg{width:15px;height:15px}
+.gmc a{justify-content:flex-start}
+.gmc a:after{margin-left:auto}
+.ntb{display:inline-flex;align-items:center;gap:4px;flex:none;background:#111;color:#fff;font-size:11px;font-weight:900;line-height:1;padding:5px 9px 5px 6px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.ntbi{display:inline-grid}.ntbi svg{width:13px;height:13px}
+.mimg .ntb{position:absolute;top:6px;right:6px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.feature{position:relative}.feature>.ntb{position:absolute;top:10px;right:10px}
+.nti{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#111;color:#fff;margin-right:6px;vertical-align:-4px}
+.nti svg{width:13px;height:13px}
+.gsni{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;color:#fff;margin-right:5px;vertical-align:-6px}
+.gsni svg{width:14px;height:14px}
+.gsn.ig .gsni{background:#d6249f}.gsn.tt .gsni,.gsn.nt .gsni{background:#111}
+@media (min-width:960px){
+  .gsw{display:flex;gap:18px}
+  .gsg{min-width:190px;flex:1}
+  .gsl{display:flex;flex-direction:column;gap:6px}
+  .gsub{max-width:760px}
+  .gnav .gsg a.gsi{padding:7px 9px}
+  .gmi{width:20px;height:20px;border-radius:6px;margin-right:7px;vertical-align:-5px}
+  .gmi svg{width:12px;height:12px}
+  .gmc a,.gmc a:first-of-type,.gmc a:last-child{display:flex;align-items:center}
+}
+.gnav .gsall{max-width:none;margin:12px 0 0;text-align:left}
+@media (min-width:960px){.gmc .gmi{box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}}
