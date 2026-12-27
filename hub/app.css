@@ -862,3 +862,19 @@ body.gsopen .gsubbg{display:block}
   .gnav .gsg a:hover{color:var(--navy);text-decoration:underline}
   .gnav .gsall{margin-top:8px}
 }
+/* 12/27 ホームの「4つの入口」：箱ごとに色を決める（ニュース=赤・資格=紺・資産形成=緑・タイプ診断=オレンジ） */
+.gate4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.gate{position:relative;display:flex;flex-direction:column;gap:4px;min-height:150px;padding:12px 12px 12px;border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;
+ background:linear-gradient(150deg,var(--gc) 0%,color-mix(in srgb,var(--gc) 78%,#000) 100%);box-shadow:0 4px 0 color-mix(in srgb,var(--gc) 60%,#000)}
+.gate:before{content:"";position:absolute;right:-28px;bottom:-34px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.gate .gtop{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px}
+.gate small{font-size:11px;font-weight:900;background:rgba(255,255,255,.2);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.gate .gtop em{font-style:normal;font-size:11px;font-weight:900;background:#fff;color:var(--gc);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.gate .gtop em:empty{display:none}
+.gate b{font-size:19px;line-height:1.25;margin-top:4px;position:relative}
+.gate .gs{font-size:12px;font-weight:700;line-height:1.5;position:relative;opacity:.95}
+.gate img{position:absolute;right:8px;bottom:6px;width:50px;height:auto;max-height:56px;object-fit:contain}
+.shelves.s2{grid-template-columns:1fr 1fr}
+.offnote{font-size:12px;color:var(--muted);margin:6px 2px 0;line-height:1.6}
+@media (min-width:960px){.gate4{grid-template-columns:repeat(4,1fr);gap:14px}.gate{min-height:150px;padding:16px}.gate b{font-size:21px}.shelves.s2{grid-template-columns:1fr 1fr}}
+.shelves.s2{margin-bottom:14px}
