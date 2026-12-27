@@ -147,3 +147,4 @@ https://tatchan-okanecho.github.io/hub/biz/index.html
 https://tatchan-okanecho.github.io/hub/kabu.html
 https://tatchan-okanecho.github.io/hub/gensen.html
 https://tatchan-okanecho.github.io/hub/fukugyo.html
+https://tatchan-okanecho.github.io/hub/room.html
