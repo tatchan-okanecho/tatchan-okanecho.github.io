@@ -121,4 +121,11 @@ bg.addEventListener('click',close);document.addEventListener('keydown',function(
 document.querySelectorAll('.gni>a[data-sub]').forEach(function(a){a.addEventListener('click',function(e){if(pc())return;e.preventDefault();var g=a.parentNode,o=g.classList.contains('open');close();if(o)return;
 var r=a.closest('.gnav').getBoundingClientRect();g.querySelector('.gsub').style.top=Math.max(0,r.bottom)+'px';g.classList.add('open');a.setAttribute('aria-expanded','true');document.body.classList.add('gsopen');try{if(window.labEv)labEv('gsub-'+a.dataset.sub)}catch(x){}})});
 window.addEventListener('scroll',function(){if(!pc())close()},{passive:true});
+/* 12/27 PC：カーソルを乗せると開き、離れても0.5秒は残す。クリックすると開いたまま固定（外をクリック・Escで閉じる） */
+document.querySelectorAll('.gni').forEach(function(g){var t=null,a=g.querySelector('a[data-sub]');if(!a)return;
+g.addEventListener('mouseenter',function(){if(!pc())return;clearTimeout(t);document.querySelectorAll('.gni.hov').forEach(function(x){if(x!==g)x.classList.remove('hov')});g.classList.add('hov')});
+g.addEventListener('mouseleave',function(){if(!pc())return;clearTimeout(t);t=setTimeout(function(){g.classList.remove('hov')},500)});
+a.addEventListener('click',function(e){if(!pc())return;e.preventDefault();var o=g.classList.contains('open');close();if(o)return;g.classList.add('open');a.setAttribute('aria-expanded','true');try{if(window.labEv)labEv('gsub-'+a.dataset.sub)}catch(x){}})});
+document.addEventListener('click',function(e){if(pc()&&!e.target.closest('.gni'))close()});
+
 document.querySelectorAll('.gnav>div').forEach(function(d){d.addEventListener('scroll',close,{passive:true})});})();
