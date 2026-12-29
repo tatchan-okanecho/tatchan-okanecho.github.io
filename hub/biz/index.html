@@ -3,6 +3,16 @@
 <meta name="description" content="ふるさと納税の上限・手取り・医療費控除・退職金などの計算ツールを、事務所の名前と色に合わせて制作し、ホームページに設置できる形でお渡しします。">
 <link rel="stylesheet" href="../app.css">
 <style>
+.try{background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tf{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tf label,.tl{font-weight:800;font-size:14px;min-width:4.5em}
+.tf input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #d8d2c4;border-radius:10px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+.sw button.on{box-shadow:0 0 0 3px #22346e}
+.tt{display:flex;gap:6px;flex-wrap:wrap}
+.tt button{flex:1 1 auto;padding:10px 12px;border-radius:999px;border:1px solid #22346e;background:#fff;color:#22346e;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.tt button.on{background:#22346e;color:#fff}
 body{background:#f4efe4;margin:0;color:#22346e}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:26px;line-height:1.45;margin:8px 0 12px}
@@ -31,8 +41,29 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px s
 </ul></div>
 
 <h2>見本（そのまま動きます）</h2>
-<p>「さくらFP相談室」という架空の事務所名と色で表示しています。数字を変えると、その場で計算されます。</p>
-<iframe class="demo" src="furusato-demo.html?office=%E3%81%95%E3%81%8F%E3%82%89FP%E7%9B%B8%E8%AB%87%E5%AE%A4&color=%23c0392b" title="計算ツールの見本" loading="lazy"></iframe>
+<p>事務所名と色を入れると、その場で「あなたの事務所のツール」として表示されます。数字を変えると計算されます。</p>
+<div class="try">
+ <div class="tf"><label for="tof">事務所名</label><input id="tof" type="text" maxlength="20" value="さくらFP相談室"></div>
+ <div class="tf"><span class="tl">色</span><div class="sw" id="tsw">
+  <button type="button" data-c="#c0392b" style="background:#c0392b" class="on" aria-label="赤"></button>
+  <button type="button" data-c="#22346e" style="background:#22346e" aria-label="紺"></button>
+  <button type="button" data-c="#136f63" style="background:#136f63" aria-label="緑"></button>
+  <button type="button" data-c="#7a4fb3" style="background:#7a4fb3" aria-label="紫"></button>
+  <button type="button" data-c="#b5651d" style="background:#b5651d" aria-label="茶"></button>
+  <button type="button" data-c="#2b6cb0" style="background:#2b6cb0" aria-label="青"></button>
+ </div></div>
+ <div class="tt" id="ttab">
+  <button type="button" data-f="furusato-demo.html" class="on">ふるさと納税の上限</button>
+  <button type="button" data-f="tedori-demo.html">手取り</button>
+  <button type="button" data-f="kabe-demo.html">年収の壁</button>
+ </div>
+</div>
+<iframe class="demo" id="tfr" src="furusato-demo.html?office=%E3%81%95%E3%81%8F%E3%82%89FP%E7%9B%B8%E8%AB%87%E5%AE%A4&color=%23c0392b" title="計算ツールの見本" loading="lazy"></iframe>
+<script>(function(){var f='furusato-demo.html',c='#c0392b',t;function go(){var o=document.getElementById('tof').value.trim()||'〇〇FP事務所';document.getElementById('tfr').src=f+'?office='+encodeURIComponent(o)+'&color='+encodeURIComponent(c);}
+var fr=document.getElementById('tfr');fr.addEventListener('load',function(){try{fr.style.height=(fr.contentWindow.document.documentElement.scrollHeight+8)+'px'}catch(e){}});
+document.getElementById('tof').addEventListener('input',function(){clearTimeout(t);t=setTimeout(go,400)});
+document.querySelectorAll('#tsw button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#tsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');c=b.dataset.c;go();})});
+document.querySelectorAll('#ttab button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#ttab button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;go();})});})();</script>
 
 <h2>作れる計算ツール</h2>
 <div class="box"><table>

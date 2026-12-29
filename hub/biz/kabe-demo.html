@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>年収の壁チェック（事務所サイト用・見本）</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--brand:#22346e}
+body{background:#fff;margin:0}
+.bz{max-width:560px;margin:0 auto;padding:16px}
+.bzh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--brand);color:#fff}
+.bzh b{font-size:17px;line-height:1.4}
+.bzh small{display:block;opacity:.85;font-size:12px}
+.bzcta{display:block;margin:14px 0 4px;padding:14px;border-radius:999px;background:var(--brand);color:#fff;text-align:center;font-weight:800;text-decoration:none}
+.bzn{font-size:12px;color:#666;line-height:1.6;margin-top:10px}
+.res{background:var(--brand)!important}
+.bzby{font-size:11px;color:#999;text-align:right;margin-top:6px}
+.res .small,.res p{color:rgba(255,255,255,.88)!important}
+</style></head><body><div class="bz">
+<div class="bzh"><span><small id="bzoffice">〇〇FP事務所</small><b>パート・バイトの「年収の壁」をチェック</b></span></div>
+<div class="card"><div class="field"><label>だれの年収？</label><div class="seg" id="who"><button data-v="s" class="on">配偶者</button><button data-v="c">子ども・親など</button><button data-v="m">自分</button></div></div>
+<div class="field"><label>年齢</label><div class="seg" id="age"><button data-v="n" class="on">23〜59歳</button><button data-v="y">19〜22歳</button><button data-v="o">60歳以上</button><button data-v="u">18歳以下</button></div></div>
+<div class="field"><label for="a">1年の給与（額面）</label><div class="in"><input id="a" type="number" inputmode="decimal" value="130"><span class="u">万円</span></div><small>1〜12月のパート・バイト代の合計。税は交通費を除き、社会保険の扶養は交通費も含めて判定します</small></div>
+<div class="field"><label>勤め先の条件</label><div class="seg" id="sk"><button data-v="0" class="on">当てはまらない</button><button data-v="1">週20時間以上で、従業員51人以上</button></div><small>学生は除く。両方に当てはまると、年収に関係なく勤め先の社会保険に入ります（2026年10月から）</small></div></div>
+<div class="res" id="out" aria-live="polite"></div>
+<a class="bzcta" id="bzcta" href="#">無料相談のご予約はこちら ›</a>
+<p class="bzn">※2026年の制度での目安です。扶養の条件は、勤め先や健康保険によって異なる場合があります。個別のご相談は専門家にお問い合わせください。</p>
+<p class="bzby">計算ツール制作：たっちゃんのお金帳</p>
+</div>
+<script>
+
+
+var who='s',age='n',sk=0;
+function m(v){return (Math.round(v*10)/10).toLocaleString()+'万円'}
+function row(ok,t,s){return '<tr><td>'+(ok?'✅ ':'⚠️ ')+t+'</td><td>'+s+'</td></tr>'}
+function c(){var a=Math.max(0,+(document.getElementById('a').value||0));var r=[];
+var shL=age=='y'?150:(age=='o'?180:130);
+if(who=='m'){r.push(row(a<=178,'所得税',a<=178?'かからない（あと'+m(178-a)+'）':'かかる（178万円超）'));}
+else{
+ r.push(row(a<=136,'税の扶養',a<=136?'入れる（あと'+m(136-a)+'）':'外れる（136万円超）'));
+ if(who=='s'){r.push(row(a<=169,'配偶者特別控除',a<=136?'配偶者控除38万円':(a<=169?'満額38万円':(a<=207?'少しずつ減る（207万円で0）':'0円'))));}
+ if(who=='c'&&age=='y'){r.push(row(a<=159,'親の特定親族特別控除',a<=136?'特定扶養控除63万円':(a<=159?'満額63万円':(a<=197?'少しずつ減る（197万円で0）':'0円'))));}
+ r.push(row(a<=178,'本人の所得税',a<=178?'かからない':'かかる（178万円超）'));}
+if(sk&&age!='u'){r.push(row(false,'社会保険','勤め先の社会保険に入る（年収に関係なし）'));}
+else{r.push(row(a<shL,'社会保険の扶養',a<shL?'入れる（'+shL+'万円未満・あと'+m(shL-a)+'）':'外れる（'+shL+'万円以上）'));}
+var big=(!(sk&&age!='u')&&a>=shL);var ins=(sk&&age!='u');
+document.getElementById('out').innerHTML='<div class="k">'+m(a)+'のときの壁</div><div class="v" style="font-size:20px">'+(ins?'勤め先の社会保険に入ります':(big?'社会保険の扶養を超えています':'大きな壁は超えていません'))+'</div><table>'+r.join('')+'</table>'+(big?'<p class="small" style="margin:8px 0 0">社会保険料がかかる分、手取りが減ります。超えるなら、保険料の分を上回るくらい大きく超えると取り戻せます。</p>':'');}
+function seg(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f(b.dataset.v);c();})})}
+seg('who',function(v){who=v});seg('age',function(v){age=v});seg('sk',function(v){sk=+v});
+document.getElementById('a').addEventListener('input',c);
+c();
+/* 見本の差し替え: ?office=事務所名&color=%23xxxxxx&cta=予約ページURL */
+(function(){var q=new URLSearchParams(location.search);var o=q.get('office'),c=q.get('color'),u=q.get('cta');
+if(o)document.getElementById('bzoffice').textContent=o;if(c&&/^#[0-9a-fA-F]{6}$/.test(c))document.documentElement.style.setProperty('--brand',c);
+if(u&&/^https:\/\//.test(u))document.getElementById('bzcta').href=u;})();
+</script></body></html>
