@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本：みなと精密工業（架空の会社）｜図面1枚から、試作・小ロットの切削加工</title>
+<meta name="description" content="町工場のホームページ見本（架空の会社）。加工できるかを10秒で確かめる機能、設備の絞り込み、採用ページの手取りの目安、英語の案内まで入れた例です。">
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0f2747;--navy2:#173a66;--acc:#ff7a1a;--ink:#14181f;--sub:#5b6472;--line:#e3e7ee;--bg:#f5f7fa;--ok:#16a06a;--ng:#d6453d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.75 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:#fff;word-break:auto-phrase;overflow-x:clip}
+a{color:inherit}
+.demo{background:#fff3c4;color:#4a3a00;font-size:13px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--navy)}
+.logo i{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav.g{margin-left:auto;display:flex;gap:18px;font-size:14px}
+nav.g a{text-decoration:none;color:var(--sub)}
+nav.g a:hover{color:var(--navy)}
+.lang{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cta{background:var(--acc);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 16px;font-size:14px;white-space:nowrap}
+@media(max-width:860px){nav.g{display:none}.hd .cta{display:none}}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#2b5fa0 0,transparent 60%),linear-gradient(160deg,var(--navy) 0,#0b1d36 100%);color:#fff}
+.hero .in{max-width:1160px;margin:0 auto;padding:64px 20px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding:40px 20px}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;color:#ffd2ad;border:1px solid rgba(255,210,173,.5);border-radius:999px;padding:3px 12px}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:14px 0 14px;font-weight:900}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.hero p.l{color:#d8e2f0;margin:0 0 22px;font-size:17px}
+.hbtn{display:flex;flex-wrap:wrap;gap:12px}
+.hbtn a{text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px}
+.hbtn .p{background:var(--acc);color:#fff}.hbtn .s{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 14px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:900}
+.stat b small{font-size:15px;font-weight:700;margin-left:2px}
+.stat span{font-size:13px;color:#c9d6e8}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+.ttl{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--acc)}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.35;margin:0 0 10px;color:var(--navy);font-weight:900}
+.lead{color:var(--sub);margin:0 0 28px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:0 6px 20px rgba(15,39,71,.05)}
+.card .n{font-size:13px;font-weight:900;color:var(--acc)}
+.card h3{margin:6px 0 8px;font-size:20px;color:var(--navy)}
+.card p{margin:0;color:var(--sub);font-size:15px}
+.card .k{margin-top:12px;font-size:28px;font-weight:900;color:var(--navy)}
+.card .k small{font-size:14px;color:var(--sub);font-weight:700}
+/* 加工チェッカー */
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.chk{grid-template-columns:1fr}}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.form label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.form select,.form input{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.res{border-radius:18px;padding:24px;background:var(--navy);color:#fff;min-height:100%}
+.res .v{font-size:26px;font-weight:900;margin:4px 0 10px}
+.res .v.ok{color:#7ff0bf}.res .v.ng{color:#ffb0aa}.res .v.mid{color:#ffd27a}
+.res ul{margin:8px 0 0;padding-left:1.2em;color:#d8e2f0;font-size:15px}
+.res .go{display:inline-block;margin-top:16px;background:var(--acc);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:10px 16px}
+.res small{display:block;color:#a9b9d0;margin-top:12px;font-size:12px}
+/* 設備 */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.flt button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.flt button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{background:#eef2f8;color:var(--navy);font-size:13px}
+.tbl td.c{white-space:nowrap}
+@media(max-width:640px){.tbl thead{display:none}.tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.tbl td{display:block;border:0;padding:2px 14px}.tbl td:first-child{font-weight:800;color:var(--navy)}}
+/* 流れ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line);position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:16px;background:var(--acc);color:#fff;font-weight:900;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.step b{display:block;color:var(--navy);margin-top:6px}
+.step span{font-size:14px;color:var(--sub)}
+/* 事例 */
+.case{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.case .ph{aspect-ratio:1;border-radius:14px;background:repeating-linear-gradient(45deg,#dfe6f0 0 10px,#eef2f8 10px 20px);display:grid;place-items:center;color:var(--sub);font-size:12px;text-align:center}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:#eef2f8;color:var(--navy);border-radius:6px;padding:1px 8px;margin-right:4px}
+/* 採用 */
+.rec{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+@media(max-width:860px){.rec{grid-template-columns:1fr}}
+.day{list-style:none;margin:0;padding:0;border-left:3px solid var(--acc)}
+.day li{padding:6px 0 6px 16px;position:relative}
+.day li b{color:var(--navy);margin-right:8px}
+.pay{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.pay .big{font-size:36px;font-weight:900;color:var(--navy);line-height:1.2}
+.pay .big small{font-size:16px;color:var(--sub)}
+.pay input[type=range]{width:100%;accent-color:var(--acc)}
+.pay dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0;font-size:14px;color:var(--sub)}
+.pay dd{margin:0;text-align:right;color:var(--ink);font-weight:700}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+/* 社員 */
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.staff{grid-template-columns:1fr}}
+.staff a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none}
+.staff a b{display:block;color:var(--navy)}
+.staff a span{font-size:14px;color:var(--sub)}
+/* FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:800;color:var(--navy);cursor:pointer}
+details p{margin:8px 0 0;color:var(--sub)}
+/* 問い合わせ */
+.contact{background:linear-gradient(160deg,var(--navy),#0b1d36);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:860px){.contact{grid-template-columns:1fr;padding:24px}}
+.contact h2{color:#fff}
+.contact .lead{color:#c9d6e8}
+.cf label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px;color:#dbe5f2}
+.cf input,.cf textarea,.cf select{width:100%;font:inherit;font-size:16px;border:0;border-radius:10px;padding:10px 12px;color:var(--ink);background:#fff}
+.cf textarea{min-height:90px}
+.cf button{margin-top:14px;width:100%;font:inherit;font-weight:900;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer}
+.cf .ok{display:none;margin-top:10px;background:rgba(127,240,191,.15);border:1px solid #7ff0bf;border-radius:10px;padding:10px;font-size:14px}
+footer{padding:28px 20px 90px;text-align:center;font-size:13px;color:var(--sub)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--acc);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 20px;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+@media(min-width:861px){.fab{display:none}}
+[data-en]{}
+</style>
+</head>
+<body>
+<div class="demo">これはホームページの見本です。会社名・数字・設備はすべて架空です。</div>
+<header><div class="hd">
+ <a class="logo" href="#top"><i>み</i><span data-ja="みなと精密工業" data-en="Minato Precision (sample)">みなと精密工業</span></a>
+ <nav class="g"><a href="#check" data-ja="加工できるか確認" data-en="Check">加工できるか確認</a><a href="#equip" data-ja="設備" data-en="Equipment">設備</a><a href="#case" data-ja="製作例" data-en="Works">製作例</a><a href="#recruit" data-ja="採用" data-en="Careers">採用</a><a href="#faq">FAQ</a></nav>
+ <button class="lang" id="lang" type="button" aria-label="言語を切り替える">English</button>
+ <a class="cta" href="#contact" data-ja="図面で相談する" data-en="Send a drawing">図面で相談する</a>
+</div></header>
+
+<div class="hero" id="top"><div class="in">
+ <div>
+  <span class="eyebrow" data-ja="試作・小ロットの切削加工" data-en="Prototypes & small lots">試作・小ロットの切削加工</span>
+  <h1 data-ja="図面1枚、<em>1個から。</em><br>最短3日で届けます。" data-en="From one drawing, <em>one piece.</em><br>Delivered in as fast as 3 days.">図面1枚、<em>1個から。</em><br>最短3日で届けます。</h1>
+  <p class="l" data-ja="アルミ・ステンレス・樹脂の部品を、5軸加工機と三次元測定機で。急ぎの試作から月500個の量産まで、ひとつの窓口で対応します。" data-en="Aluminum, stainless and plastic parts, machined on 5-axis centers and checked with a CMM. One contact from urgent prototypes to 500 pieces a month.">アルミ・ステンレス・樹脂の部品を、5軸加工機と三次元測定機で。急ぎの試作から月500個の量産まで、ひとつの窓口で対応します。</p>
+  <div class="hbtn"><a class="p" href="#check" data-ja="加工できるか10秒で確認" data-en="Check in 10 seconds">加工できるか10秒で確認</a><a class="s" href="#contact" data-ja="図面を送って相談" data-en="Send a drawing">図面を送って相談</a></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>1978</b><span data-ja="創業" data-en="Founded">創業</span></div>
+  <div class="stat"><b>420<small>社</small></b><span data-ja="取引のある会社" data-en="Customers">取引のある会社</span></div>
+  <div class="stat"><b>3<small>日</small></b><span data-ja="最短の納期" data-en="Fastest lead time">最短の納期</span></div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <p class="ttl">STRENGTH</p>
+ <h2 data-ja="選ばれている3つの理由" data-en="Why customers choose us">選ばれている3つの理由</h2>
+ <p class="lead" data-ja="買う側の担当者が気にする「早さ・精度・相談のしやすさ」を、数字で見える形にしています。" data-en="Speed, accuracy and easy communication, shown in numbers.">買う側の担当者が気にする「早さ・精度・相談のしやすさ」を、数字で見える形にしています。</p>
+ <div class="cards">
+  <div class="card"><span class="n">01</span><h3 data-ja="見積りは当日中" data-en="Same-day quotes">見積りは当日中</h3><p data-ja="15時までに届いた図面は、その日のうちに金額と納期をお返しします。" data-en="Drawings received by 3 pm are quoted the same day.">15時までに届いた図面は、その日のうちに金額と納期をお返しします。</p><div class="k">92<small>% が当日回答</small></div></div>
+  <div class="card"><span class="n">02</span><h3 data-ja="精度は ±0.005mm まで" data-en="Tolerance down to ±0.005 mm">精度は ±0.005mm まで</h3><p data-ja="全数の寸法を測り、測定データを製品と一緒にお渡しできます。" data-en="Every part is measured; reports can ship with the parts.">全数の寸法を測り、測定データを製品と一緒にお渡しできます。</p><div class="k">0.3<small>% 不良率</small></div></div>
+  <div class="card"><span class="n">03</span><h3 data-ja="図面がなくても相談できる" data-en="No drawing? We can help">図面がなくても相談できる</h3><p data-ja="現物や手書きのスケッチから、図面を起こすところまでお手伝いします。" data-en="We can make drawings from samples or sketches.">現物や手書きのスケッチから、図面を起こすところまでお手伝いします。</p><div class="k">1<small>個から</small></div></div>
+ </div>
+</div></section>
+
+<section class="alt" id="check"><div class="wrap">
+ <p class="ttl">CHECK</p>
+ <h2 data-ja="その部品、うちで作れるか10秒で確認" data-en="Can we make it? Check in 10 seconds">その部品、うちで作れるか10秒で確認</h2>
+ <p class="lead" data-ja="材質・大きさ・個数を選ぶと、加工できるかと納期の目安が出ます。夜でも休みの日でも、問い合わせる前に確かめられます。" data-en="Pick material, size and quantity to see if we can make it and a lead-time estimate.">材質・大きさ・個数を選ぶと、加工できるかと納期の目安が出ます。夜でも休みの日でも、問い合わせる前に確かめられます。</p>
+ <div class="chk">
+  <div class="form">
+   <label for="mat">材質</label>
+   <select id="mat"><option value="al">アルミ（A5052・A7075など）</option><option value="sus">ステンレス（SUS303・SUS304）</option><option value="s">鉄（S45C・SS400）</option><option value="resin">樹脂（POM・PEEK・MCナイロン）</option><option value="ti">チタン</option></select>
+   <label>いちばん大きい部分の寸法（mm）</label>
+   <div class="row3"><input id="dx" type="number" inputmode="numeric" value="120" aria-label="幅"><input id="dy" type="number" inputmode="numeric" value="80" aria-label="奥行き"><input id="dz" type="number" inputmode="numeric" value="40" aria-label="高さ"></div>
+   <label for="qty">個数</label>
+   <input id="qty" type="number" inputmode="numeric" value="10">
+   <label for="tol">いちばん厳しい公差</label>
+   <select id="tol"><option value="0.05">±0.05mm くらい</option><option value="0.01">±0.01mm くらい</option><option value="0.005">±0.005mm くらい</option><option value="0.002">±0.002mm より厳しい</option></select>
+  </div>
+  <div class="res" aria-live="polite">
+   <div style="font-size:13px;color:#a9b9d0">判定</div>
+   <div class="v" id="rv">—</div>
+   <ul id="rl"></ul>
+   <a class="go" href="#contact" id="rgo">この条件で相談する</a>
+   <small>目安です。形や表面処理によって変わるので、正式なお見積りは図面を見てお返しします。</small>
+  </div>
+ </div>
+</div></section>
+
+<section id="equip"><div class="wrap">
+ <p class="ttl">EQUIPMENT</p>
+ <h2 data-ja="主な設備" data-en="Main equipment">主な設備</h2>
+ <p class="lead" data-ja="加工の種類で絞り込めます。台数と加工できる大きさも一緒に載せています。" data-en="Filter by process.">加工の種類で絞り込めます。台数と加工できる大きさも一緒に載せています。</p>
+ <div class="flt" id="flt"><button class="on" data-f="all">すべて</button><button data-f="mc">マシニング</button><button data-f="lathe">旋盤</button><button data-f="qc">検査</button></div>
+ <table class="tbl"><thead><tr><th>設備</th><th>台数</th><th>加工できる大きさ</th><th>得意なこと</th></tr></thead><tbody id="eq">
+  <tr data-k="mc"><td>5軸マシニングセンタ</td><td class="c">3台</td><td>φ500×高さ350mm</td><td>複雑な形を1回の段取りで</td></tr>
+  <tr data-k="mc"><td>立形マシニングセンタ</td><td class="c">6台</td><td>800×500×450mm</td><td>アルミの量産・板もの</td></tr>
+  <tr data-k="lathe"><td>CNC複合旋盤</td><td class="c">4台</td><td>φ300×長さ600mm</td><td>軸もの・ねじ・穴あけを一度に</td></tr>
+  <tr data-k="lathe"><td>自動盤</td><td class="c">2台</td><td>φ32まで</td><td>小さいピンの量産</td></tr>
+  <tr data-k="qc"><td>三次元測定機</td><td class="c">2台</td><td>700×700×500mm</td><td>全数検査・測定データの発行</td></tr>
+  <tr data-k="qc"><td>画像寸法測定器</td><td class="c">1台</td><td>200×200mm</td><td>小さい部品の一括測定</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <p class="ttl">FLOW</p>
+ <h2 data-ja="ご相談から納品まで" data-en="From inquiry to delivery">ご相談から納品まで</h2>
+ <div class="steps">
+  <div class="step"><b>図面を送る</b><span>PDF・DXF・写真でもOK。フォームかメールで。</span></div>
+  <div class="step"><b>当日に見積り</b><span>金額と納期をお返しします。</span></div>
+  <div class="step"><b>加工・全数検査</b><span>進み具合はメールでお知らせします。</span></div>
+  <div class="step"><b>納品</b><span>測定データの添付もできます。</span></div>
+ </div>
+</div></section>
+
+<section id="case"><div class="wrap">
+ <p class="ttl">WORKS</p>
+ <h2 data-ja="製作例" data-en="Works">製作例</h2>
+ <p class="lead">業界・材質・個数・納期で、似た例を探せるように書いています。</p>
+ <div class="cards">
+  <div class="card case"><div class="ph">写真が入ります</div><div><span class="tag">医療機器</span><span class="tag">SUS304</span><h3>内視鏡の固定部品</h3><p>試作5個を4日で。2回の形の変更にも同じ週で対応。</p></div></div>
+  <div class="card case"><div class="ph">写真が入ります</div><div><span class="tag">半導体装置</span><span class="tag">A7075</span><h3>搬送ロボットのアーム</h3><p>反りを0.02mm以内に。量産で月200個を継続中。</p></div></div>
+  <div class="card case"><div class="ph">写真が入ります</div><div><span class="tag">食品機械</span><span class="tag">POM</span><h3>充てん機のガイド</h3><p>現物から図面を起こして、摩耗しにくい材質に変更。</p></div></div>
+ </div>
+</div></section>
+
+<section class="alt" id="recruit"><div class="wrap">
+ <p class="ttl">CAREERS</p>
+ <h2 data-ja="一緒に働く人を募集しています" data-en="We are hiring">一緒に働く人を募集しています</h2>
+ <p class="lead">未経験から、機械の段取りと測定を覚えていただきます。応募する前に気になる「1日の流れ」と「手取りの目安」を載せています。</p>
+ <div class="rec">
+  <div class="card"><h3>機械オペレーター（1日の流れ）</h3><ul class="day">
+   <li><b>8:30</b>朝礼・今日の加工の確認</li><li><b>9:00</b>材料のセット・プログラムの呼び出し</li><li><b>12:00</b>お昼休み（60分）</li><li><b>13:00</b>加工・寸法の測定</li><li><b>16:30</b>片付け・日報</li><li><b>17:30</b>終業（残業は月10時間ほど）</li></ul></div>
+  <div class="pay"><h3 style="margin:0 0 6px;color:var(--navy)">月給と手取りの目安</h3>
+   <label for="pg" style="font-size:14px;font-weight:700">月給 <span id="pgv">25</span>万円</label>
+   <input id="pg" type="range" min="22" max="32" step="1" value="25">
+   <div class="big">約<span id="tk">20.1</span><small>万円 / 月</small></div>
+   <dl><dt>社会保険料（月）</dt><dd id="sh">—</dd><dt>所得税・住民税（月）</dt><dd id="tx">—</dd></dl>
+   <p class="note">独身・40歳未満・賞与なしで、2026年の制度で計算した目安です。住民税は2年目から引かれます。計算は「会社制度とお金ラボ」の手取り計算と同じ方法です。</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="ttl">FOR STAFF</p>
+ <h2>社員のみなさんへ：お金のページ</h2>
+ <p class="lead">給与明細や源泉徴収票の見方を、社員向けにまとめています。くわしい計算は、無料の計算サイトにつながっています。</p>
+ <div class="staff">
+  <a href="https://tatchan-okanecho.github.io/hub/gensen.html?ref=biz-demo" target="_blank" rel="noopener"><b>源泉徴収票の見方</b><span>1月に配る源泉徴収票の、まず見る7つの欄</span></a>
+  <a href="https://tatchan-okanecho.github.io/hub/tedori.html?ref=biz-demo" target="_blank" rel="noopener"><b>手取りの計算</b><span>昇給したら手取りはいくら増える？</span></a>
+  <a href="https://tatchan-okanecho.github.io/hub/furusato.html?ref=biz-demo" target="_blank" rel="noopener"><b>ふるさと納税の上限</b><span>年収を入れるだけで目安がわかる</span></a>
+ </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+ <p class="ttl">FAQ</p>
+ <h2>よくあるご質問</h2>
+ <details><summary>1個だけの試作でも頼めますか？</summary><p>はい。1個からお受けしています。急ぎの場合は、お問い合わせのときにご希望の納期をお書きください。</p></details>
+ <details><summary>図面がありません。</summary><p>現物・写真・手書きのスケッチから図面を起こせます。図面は納品後にお渡しします。</p></details>
+ <details><summary>海外の会社からの注文は受けていますか？</summary><p>英語のメールでのやりとりに対応しています。右上の「English」で英語の案内に切り替えられます。</p></details>
+ <details><summary>秘密保持契約は結べますか？</summary><p>はい。お見積りの前に結ぶこともできます。</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+ <div><p class="ttl" style="color:#ffb27a">CONTACT</p><h2 data-ja="図面を送って相談する" data-en="Send us your drawing">図面を送って相談する</h2>
+  <p class="lead" data-ja="15時までのご相談は、当日中にお返しします。電話は平日8:30〜17:30。" data-en="Inquiries by 3 pm are answered the same day.">15時までのご相談は、当日中にお返しします。電話は平日8:30〜17:30。</p>
+  <p style="font-size:28px;font-weight:900;margin:0">000-0000-0000</p><p style="color:#c9d6e8;margin:0;font-size:14px">（見本のため架空の番号です）</p></div>
+ <form class="cf" id="cf" onsubmit="return false">
+  <label>会社名</label><input placeholder="例）〇〇工業株式会社">
+  <label>ご担当者名</label><input placeholder="例）山田">
+  <label>ご相談の内容</label><select id="cft"><option>見積りの依頼</option><option>図面がない部品の相談</option><option>そのほか</option></select>
+  <label>内容</label><textarea id="cfm" placeholder="材質・個数・ご希望の納期など"></textarea>
+  <label>図面・写真</label><div style="background:#fff;color:#5b6472;border-radius:10px;padding:10px 12px;font-size:14px">PDF・DXF・写真を添付（見本では添付できません）</div>
+  <button type="submit" id="cfb">送信する</button>
+  <div class="ok" id="cfo">見本のため送信はされません。実際のページでは、この内容がメールで届きます。</div>
+ </form>
+</div></div></section>
+
+<footer>みなと精密工業（架空の会社）｜これはホームページの見本です<br>見本の制作：shigema</footer>
+<a class="fab" href="#contact">図面で相談する</a>
+<script>
+// 加工できるかの判定（見本のルール）
+const MAX={al:[800,500,450],sus:[800,500,450],s:[800,500,450],resin:[600,400,300],ti:[300,300,200]};
+const BASE={al:3,sus:5,s:4,resin:3,ti:8};
+function judge(){
+ const m=mat.value,d=[+dx.value||0,+dy.value||0,+dz.value||0].sort((a,b)=>b-a),q=Math.max(1,+qty.value||1),t=+tol.value;
+ const lim=[...MAX[m]].sort((a,b)=>b-a); const fit=d.every((v,i)=>v>0&&v<=lim[i]);
+ const L=[];let v='',c='';
+ if(!fit){v='この大きさは相談になります';c='mid';L.push('いちばん大きい設備で '+lim.join('×')+'mm までです');L.push('分割して作る方法をご提案できることがあります')}
+ else if(t<0.005){v='相談になります';c='mid';L.push('±0.005mm より厳しい公差は、形を見てお返事します')}
+ else{v='加工できます';c='ok'}
+ let days=BASE[m]+(t<=0.005?2:t<=0.01?1:0)+(q>100?Math.ceil((q-100)/150):0);
+ if(fit&&t>=0.005){L.push('納期の目安：約'+days+'営業日（'+q+'個）');L.push(q>=50?'量産のときは、2回目からの単価が下がります':'1個からでも同じ精度で作ります')}
+ if(m==='ti')L.push('チタンは材料の手配に数日かかることがあります');
+ rv.textContent=v;rv.className='v '+c;rl.innerHTML=L.map(x=>'<li>'+x+'</li>').join('');
+ cfm.value='材質：'+mat.options[mat.selectedIndex].text+'／寸法：'+[dx.value,dy.value,dz.value].join('×')+'mm／個数：'+q+'個／公差：'+tol.options[tol.selectedIndex].text;
+}
+['mat','dx','dy','dz','qty','tol'].forEach(id=>document.getElementById(id).addEventListener('input',judge));judge();
+// 設備の絞り込み
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...flt.children].forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;[...eq.rows].forEach(r=>r.style.display=(f==='all'||r.dataset.k===f)?'':'none')});
+// 手取りの目安（2026年の制度・独身・40歳未満・賞与なし。会社制度とお金ラボと同じ計算で出した値）
+const TK={22:[2136824,388476,114700],23:[2229260,406140,124600],24:[2321508,423792,134700],25:[2413856,441444,144700],26:[2506192,459108,154700],27:[2598428,476772,164800],28:[2690776,494424,174800],29:[2783224,512076,184700],30:[2875360,529740,194900],31:[2965996,547404,206600],32:[3056544,565056,218400]};
+function pay(){const g=+pg.value,r=TK[g];pgv.textContent=g;tk.textContent=(r[0]/12/10000).toFixed(1);sh.textContent='約'+(r[1]/12/10000).toFixed(1)+'万円';tx.textContent='約'+(r[2]/12/10000).toFixed(1)+'万円'}
+pg.addEventListener('input',pay);pay();
+// 英語の切り替え
+let en=false;lang.addEventListener('click',()=>{en=!en;lang.textContent=en?'日本語':'English';document.documentElement.lang=en?'en':'ja';document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=en?el.dataset.en:el.dataset.ja})});
+cfb.addEventListener('click',()=>{cfo.style.display='block'});
+</script>
+</body>
+</html>
